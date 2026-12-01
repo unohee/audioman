@@ -1,0 +1,18 @@
+name: offvela python probe
+
+# Temporary: proves the uv-provisioned python-ci job runs on both nodes of the
+# offvela pool, including mini (Sandy Bridge, no AVX2), before ci-templates
+# merges it (HER-2067). Deleted after the evidence is recorded.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    uses: Intrect-io/ci-templates/.github/workflows/python-ci.yml@f183e263aa74f87a49e2a3ad0b753bec110254ad
+    with:
+      python-version: "3.12"
+      runner-label: offvela-linux
